@@ -1,5 +1,10 @@
 # Foundry guardrail protection
 
+
+**NOTE:** This is anever changing area. Please also take a look at the growing library of built-in Foundry policies: 
+[Built-in policy definitions for Foundry Tools](https://learn.microsoft.com/en-us/azure/ai-services/policy-reference)
+
+
 This package creates and assigns custom Azure Policies that:
 
 - prevent direct deletion of the Azure AI Foundry guardrail / Responsible AI policy named `MyDefaultPolicy`
