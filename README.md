@@ -27,7 +27,7 @@ After assignment, new or updated model deployments must include:
 ## Apply with PowerShell
 
 ```powershell
-.\apply-policy.ps1 -SubscriptionId "<subscription-id>"
+.\apply-policy.ps1 -SubscriptionId "<subscription-id>" -GuardrailName "<name>"
 ```
 
 To assign at a narrower scope:
@@ -35,13 +35,14 @@ To assign at a narrower scope:
 ```powershell
 .\apply-policy.ps1 `
   -SubscriptionId "<subscription-id>" `
+  -GuardrailName "<name>" `
   -AssignmentScope "/subscriptions/<subscription-id>/resourceGroups/<resource-group-name>"
 ```
 
 ## Apply with Bash
 
 ```bash
-./apply-policy.sh --subscription-id "<subscription-id>"
+./apply-policy.sh --subscription-id "<subscription-id>"  --guardrail-name  "<name>"
 ```
 
 To assign at a narrower scope:
@@ -49,6 +50,7 @@ To assign at a narrower scope:
 ```bash
 ./apply-policy.sh \
   --subscription-id "<subscription-id>" \
+  --guardrail-name  "<name>" \
   --assignment-scope "/subscriptions/<subscription-id>/resourceGroups/<resource-group-name>"
 ```
 
