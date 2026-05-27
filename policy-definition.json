@@ -1,0 +1,64 @@
+{
+  "properties": {
+    "displayName": "Deny deletion of protected Azure AI Foundry guardrail",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Prevents direct DELETE operations against an Azure AI Foundry responsible AI policy / guardrail with the configured name.",
+    "metadata": {
+      "category": "Azure AI Foundry",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "guardrailName": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Guardrail name",
+          "description": "Name of the Azure AI Foundry guardrail / RAI policy to protect from deletion."
+        },
+        "defaultValue": "MyDefaultPolicy"
+      },
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable delete protection."
+        },
+        "allowedValues": [
+          "denyAction",
+          "disabled"
+        ],
+        "defaultValue": "denyAction"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.CognitiveServices/accounts/raiPolicies"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "name",
+                "equals": "[parameters('guardrailName')]"
+              },
+              {
+                "field": "fullName",
+                "like": "[concat('*/', parameters('guardrailName'))]"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]",
+        "details": {
+          "actionNames": [
+            "delete"
+          ]
+        }
+      }
+    }
+  }
+}

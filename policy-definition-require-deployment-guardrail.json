@@ -1,0 +1,59 @@
+{
+  "properties": {
+    "displayName": "Require protected Azure AI Foundry guardrail on model deployments",
+    "policyType": "Custom",
+    "mode": "All",
+    "description": "Denies Azure AI model deployments unless they are assigned the configured Azure AI Foundry responsible AI policy / guardrail.",
+    "metadata": {
+      "category": "Azure AI Foundry",
+      "version": "1.0.0"
+    },
+    "parameters": {
+      "requiredGuardrailName": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Required guardrail name",
+          "description": "Name of the Azure AI Foundry guardrail / RAI policy that must be assigned to model deployments."
+        },
+        "defaultValue": "MyDefaultPolicy"
+      },
+      "effect": {
+        "type": "String",
+        "metadata": {
+          "displayName": "Effect",
+          "description": "Enable or disable deployment guardrail enforcement."
+        },
+        "allowedValues": [
+          "deny",
+          "disabled"
+        ],
+        "defaultValue": "deny"
+      }
+    },
+    "policyRule": {
+      "if": {
+        "allOf": [
+          {
+            "field": "type",
+            "equals": "Microsoft.CognitiveServices/accounts/deployments"
+          },
+          {
+            "anyOf": [
+              {
+                "field": "Microsoft.CognitiveServices/accounts/deployments/raiPolicyName",
+                "exists": "false"
+              },
+              {
+                "field": "Microsoft.CognitiveServices/accounts/deployments/raiPolicyName",
+                "notEquals": "[parameters('requiredGuardrailName')]"
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "effect": "[parameters('effect')]"
+      }
+    }
+  }
+}
